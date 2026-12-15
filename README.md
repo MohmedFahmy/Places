@@ -1,16 +1,27 @@
-# places_app
+# Places
 
-A new Flutter project.
+A Flutter app for saving places you have visited: add a place with a photo and its location, browse the list, open one for the details. Everything is stored on the device, there is no backend.
 
-## Getting Started
+> The code lives on the `master` branch. `main` only holds this README.
 
-This project is a starting point for a Flutter application.
+## What's in it
 
-A few resources to get you started if this is your first Flutter project:
+- **Places list** of everything you have saved, each with its image and address.
+- **Add place**: take or pick a photo with `image_picker`, and pick the location with the `location` package.
+- **Place details** screen.
+- Saved places survive a restart: they live in a local SQLite database through `sqflite`, and the images are copied into the app's own storage with `path_provider`.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## How it's built
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `flutter_riverpod` for state: `lib/providers/user_places.dart` is the provider that reads and writes places, and the widgets watch it.
+- `lib/models/place.dart` is the model, `lib/screans/` the three screens, `lib/widgets/` the image and location pickers and the list.
+- Dark theme built from a `ColorScheme`, with `google_fonts` for the typography.
+
+## Run it
+
+```bash
+flutter pub get
+flutter run
+```
+
+The camera, the gallery and the location permission are requested at runtime, so run it on a device or an emulator with those services enabled.
